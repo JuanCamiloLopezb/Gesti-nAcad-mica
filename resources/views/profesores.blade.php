@@ -13,7 +13,7 @@
                         <th>Nombre</th>
                         <th>Apellido</th>
                         <th>Correo</th>
-                    </tr>
+                        <th style="width: 160px;">Acciones</th> </tr>
                 </thead>
                 <tbody>
                     @foreach($profesores as $profesor)
@@ -21,6 +21,10 @@
                         <td>{{ $profesor->nombre }}</td>
                         <td>{{ $profesor->apellido }}</td>
                         <td>{{ $profesor->correo }}</td>
+                        <td>
+                            <a href="/profesores/editar/{{ $profesor->id }}" class="btn btn-warning btn-sm">Editar</a>
+                            <a href="/profesores/eliminar/{{ $profesor->id }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro que deseas eliminar este profesor?')">Eliminar</a>
+                        </td>
                     </tr>
                     @endforeach
                 </tbody>
