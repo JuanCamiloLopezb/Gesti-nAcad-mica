@@ -161,11 +161,28 @@
     <nav class="navbar navbar-expand-lg navbar-custom mb-4">
         <div class="container">
             <a class="navbar-brand" href="/">SISTEMA DE GESTIÓN ACADÉMICA</a>
-            <div class="navbar-nav ms-auto flex-row gap-2">
+            <div class="navbar-nav ms-auto flex-row gap-3 align-items-center">
                 <a class="nav-link" href="/">Inicio</a>
-                <a class="nav-link" href="/estudiantes">Estudiantes</a>
-                <a class="nav-link" href="/profesores">Profesores</a>
-                <a class="nav-link" href="/materias">Materias</a>
+                
+                {{-- Verifica si el usuario ya inició sesión --}}
+                @auth
+                    @if(Auth::user()->rol === 'admin')
+                        <a class="nav-link" href="/estudiantes">Estudiantes</a>
+                        <a class="nav-link" href="/profesores">Profesores</a>
+                        <a class="nav-link" href="/materias">Materias</a>
+                    @endif
+                    
+                    <a class="nav-link" style="color: var(--verde-salvia);" href="/dashboard">Mi Panel</a>
+                    
+                    {{-- Botón de Cerrar Sesión --}}
+                    <form method="POST" action="{{ route('logout') }}" class="m-0 p-0">
+                        @csrf
+                        <button type="submit" class="nav-link bg-transparent border-0" style="cursor: pointer;">Cerrar Sesión</button>
+                    </form>
+                @else
+                    <a class="nav-link btn btn-outline-light btn-sm ms-2" href="/login">Iniciar Sesión</a>
+                    <a class="nav-link btn btn-light text-dark btn-sm ms-2" href="/register">Registrarse</a>
+                @endauth
             </div>
         </div>
     </nav>
